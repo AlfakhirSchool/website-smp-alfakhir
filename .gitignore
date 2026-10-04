@@ -27,7 +27,7 @@ yarn-error.log*
 
 # local env files
 #.env*.local
-# secret.json
+secret.json
 
 # vercel
 .vercel
