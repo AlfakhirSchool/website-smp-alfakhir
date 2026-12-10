@@ -5,7 +5,7 @@ import CookieConsent from "react-cookie-consent";
 const CookieConsentBanner = () => {
   return (
     <CookieConsent
-      buttonText="Accept"
+      buttonText="Setuju"
       cookieName="alfakhirCookieConsent"
       style={{
         position: "fixed",
@@ -36,8 +36,8 @@ const CookieConsentBanner = () => {
       expires={150}
     >
       <span style={{ fontSize: "14px", lineHeight: "1.6" }}>
-        We use cookies to enhance your browsing experience. By clicking
-        "Accept", you consent to our use of cookies.
+        Kami menggunakan cookie untuk meningkatkan pengalaman Anda. Dengan menekan
+        "Setuju", Anda menyetujui penggunaan cookie.
       </span>
     </CookieConsent>
   );

@@ -45,7 +45,7 @@ export async function getCourse() {
 
 export async function getBlog() {
   return client.fetch(
-    groq`*[_type == "blog"]{
+    groq`*[_type == "blog"] | order(_createdAt desc){
       _id,
       imgSrc {alt, "image": asset->url},
       category,

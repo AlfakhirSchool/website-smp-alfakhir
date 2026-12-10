@@ -19,8 +19,8 @@ const AboutSection = () => {
                   className="main-school-img" 
                 />
                 <div className="experience-badge">
-                  <span className="text">Modern Islamic</span>
-                  <span className="number">EDUCATION</span>
+                  <span className="text">SMP Islam</span>
+                  <span className="number">Modern Al-Fakhir</span>
                 </div>
               </div>
             </div>
@@ -31,7 +31,7 @@ const AboutSection = () => {
                 
                 {/* 1. Tujuan Sekolah (Menghilangkan Background Ungu yang mengganggu) */}
                 <div className="content-segment mb-5">
-                  <span className="label-teal">OUR PURPOSE</span>
+                  <span className="label-teal">Tentang Kami</span>
                   <h2 className="segment-title">Tujuan Sekolah</h2>
                   <p className="segment-text">
                     Sebagai ruang formal dalam membentuk generasi <b>Islami Modern</b> yang berpengetahuan luas, 
@@ -83,71 +83,73 @@ const AboutSection = () => {
       <style jsx>{`
         .integrated-card {
           background: #ffffff;
-          border-radius: 40px;
+          border-radius: 12px;
           overflow: hidden;
-          box-shadow: 0 30px 60px rgba(0,0,0,0.06);
-          border: 1px solid #f1f5f9;
+          box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+          border: 1px solid #e5e7eb;
         }
 
         .image-frame-container { position: relative; height: 100%; min-height: 550px; }
         .main-school-img { width: 100%; height: 100%; object-fit: cover; }
-        
+
         .experience-badge {
           position: absolute;
+          left: 0;
           bottom: 30px;
-          right: 30px;
-          background: #14b8a6;
+          background: #0d9488;
           color: #fff;
-          padding: 20px;
-          border-radius: 20px;
-          text-align: center;
-          box-shadow: 0 10px 30px rgba(20, 184, 166, 0.4);
+          padding: 14px 22px;
+          border-radius: 0 6px 6px 0;
         }
-        .experience-badge .number { display: block; font-size: 20px; font-weight: 900; letter-spacing: 1px; }
-        .experience-badge .text { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.9; }
+        .experience-badge .number { display: block; font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+        .experience-badge .text { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9; }
 
-        .content-body { padding: 60px; }
-        .label-teal { color: #14b8a6; font-weight: 800; font-size: 13px; letter-spacing: 2px; }
-        .segment-title { font-size: 38px; font-weight: 900; color: #0f172a; margin: 10px 0 20px; }
-        .segment-text { color: #64748b; line-height: 1.8; font-size: 16px; }
+        .content-body { padding: 56px; }
+        .label-teal { color: #0d9488; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+        .segment-title { font-size: 32px; font-weight: 700; color: #0f172a; margin: 8px 0 16px; }
+        .segment-text { color: #475569; line-height: 1.8; font-size: 16px; }
 
         .visi-box-modern {
           background: #f8fafc;
-          padding: 30px;
-          border-radius: 20px;
-          border-left: 6px solid #14b8a6;
+          padding: 24px 28px;
+          border-radius: 6px;
+          border-left: 4px solid #0d9488;
         }
-        .visi-quote { font-style: italic; color: #1e293b; font-weight: 600; margin: 0; line-height: 1.7; }
-        .mini-title-teal { font-size: 14px; font-weight: 800; color: #14b8a6; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px; }
+        .visi-quote { font-style: italic; color: #1e293b; font-weight: 500; margin: 0; line-height: 1.7; }
+        .mini-title-teal { font-size: 13px; font-weight: 700; color: #0d9488; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px; }
 
         .misi-pill-modern {
           background: #fff;
           border: 1px solid #e2e8f0;
-          padding: 12px 18px;
-          border-radius: 12px;
+          padding: 12px 16px;
+          border-radius: 6px;
           font-size: 14px;
-          font-weight: 700;
-          color: #475569;
-          transition: 0.3s ease;
+          font-weight: 600;
+          color: #334155;
+          transition: border-color 0.2s ease, color 0.2s ease;
         }
-        .misi-pill-modern:hover { border-color: #14b8a6; color: #14b8a6; transform: translateX(5px); }
+        .misi-pill-modern i { color: #0d9488; }
+        .misi-pill-modern:hover { border-color: #0d9488; color: #0d9488; }
 
-        .btn-modern-teal {
-          background: #14b8a6;
+        /* Link merender <a> di luar scope styled-jsx */
+        :global(.btn-modern-teal) {
+          background: #0d9488;
           color: #fff;
-          padding: 16px 45px;
-          border-radius: 50px;
-          font-weight: 800;
+          padding: 14px 32px;
+          border-radius: 6px;
+          font-weight: 700;
+          font-size: 14px;
+          letter-spacing: 0.5px;
           text-decoration: none;
           display: inline-block;
-          transition: 0.3s;
+          transition: background 0.2s ease;
         }
-        .btn-modern-teal:hover { background: #0d9488; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(20, 184, 166, 0.2); }
+        :global(.btn-modern-teal:hover) { background: #0f766e; color: #fff; }
 
         @media (max-width: 991px) {
-          .content-body { padding: 40px 25px; }
+          .content-body { padding: 36px 24px; }
           .image-frame-container { min-height: 400px; }
-          .segment-title { font-size: 30px; }
+          .segment-title { font-size: 26px; }
         }
       `}</style>
     </section>
