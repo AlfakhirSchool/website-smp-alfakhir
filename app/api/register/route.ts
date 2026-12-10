@@ -70,15 +70,15 @@ export async function POST(req: NextRequest) {
             body["pekerjaan-orangtua"],
             body["penghasilan-perbulan-orangtua"],
             body["payment-method"],
-            body["bukti-pembayaran"] ? "Verified" : "Pending",
-            body["bukti-pembayaran"] || "",
+            "Menunggu Verifikasi",
+            "",
           ],
         ],
       },
     });
 
     return NextResponse.json(
-      { message: "Registration successful" },
+      { message: "Registration successful", nomorPendaftaran: newId },
       { status: 200 }
     );
   } catch (error) {

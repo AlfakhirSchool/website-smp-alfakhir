@@ -3,7 +3,6 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import axios from "axios";
-import { useRouter } from "next/navigation";
 
 type FormData = {
   // Step 1
@@ -51,43 +50,22 @@ const RegisterForm = () => {
   });
   const [step, setStep] = React.useState(1);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [buktiFile, setBuktiFile] = React.useState<File | null>(null);
-  const [buktiPreview, setBuktiPreview] = React.useState<string | null>(null);
-  const router = useRouter();
-
-  const handleBuktiChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    setBuktiFile(f);
-    setBuktiPreview(URL.createObjectURL(f));
-  };
+  const [success, setSuccess] = React.useState<{ nomor: number; nama: string } | null>(null);
 
   const onSubmit = async (data: FormData) => {
     if (isSubmitting) return;
-    if (data["payment-method"] === "Transfer Bank" && !buktiFile) {
-      toast.error("Silakan unggah bukti pembayaran terlebih dahulu.", { position: "top-right" });
-      return;
-    }
     setIsSubmitting(true);
     try {
-      let buktiUrl = "";
-      if (buktiFile) {
-        const formData = new FormData();
-        formData.append("file", buktiFile);
-        formData.append("name", data["nama-lengkap"]);
-        const uploadRes = await axios.post("/api/upload-images", formData);
-        buktiUrl = uploadRes.data.url;
-      }
-      await axios.post("/api/register", { ...data, "bukti-pembayaran": buktiUrl });
-      toast.success("Pendaftaran berhasil!", { position: "top-right" });
+      const res = await axios.post("/api/register", data);
+      setSuccess({ nomor: res.data.nomorPendaftaran, nama: data["nama-lengkap"] });
       reset();
       setStep(1);
-      setBuktiFile(null);
-      setBuktiPreview(null);
-      setTimeout(() => router.push("/"), 3000);
-    } catch (error: any) {
-      const errorMessage = error.response?.data?.message || "Something went wrong.";
-      toast.error(errorMessage, { position: "top-right" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (error: unknown) {
+      const errorMessage = axios.isAxiosError(error)
+        ? error.response?.data?.message
+        : undefined;
+      toast.error(errorMessage || "Something went wrong.", { position: "top-right" });
     } finally {
       setIsSubmitting(false);
     }
@@ -133,6 +111,47 @@ const RegisterForm = () => {
   const numericOnly = (e: React.ChangeEvent<HTMLInputElement>) => {
     e.target.value = e.target.value.replace(/[^0-9]/g, "");
   };
+
+  if (success) {
+    const waText = encodeURIComponent(
+      `Assalamu'alaikum, saya ingin mengirim bukti transfer pendaftaran SMP Islam Modern Al-Fakhir.\nNomor pendaftaran: ${success.nomor}\nNama: ${success.nama}`
+    );
+    return (
+      <div style={{ textAlign: "center" }}>
+        <h3 style={{ marginBottom: "10px" }}>Pendaftaran Berhasil</h3>
+        <p style={{ color: "#555", marginBottom: "5px" }}>Nomor pendaftaran Anda:</p>
+        <div style={{ fontSize: "56px", fontWeight: 800, color: "#0d9488", lineHeight: 1.1, marginBottom: "5px" }}>
+          {success.nomor}
+        </div>
+        <p style={{ color: "#555", marginBottom: "20px" }}>
+          Status: <b>Menunggu Verifikasi</b>. Simpan nomor ini.
+        </p>
+        <div style={{ background: "#f8f9fa", padding: "20px", borderRadius: "10px", marginBottom: "20px", border: "1px solid #eee", textAlign: "left" }}>
+          <h4 style={{ fontWeight: 600, marginBottom: "10px" }}>Langkah berikutnya</h4>
+          <p style={{ marginBottom: "15px" }}>
+            <b>1.</b> Transfer biaya registrasi ke salah satu rekening berikut:
+          </p>
+          {REKENING_INFO.map((r) => (
+            <div key={r.nomor} style={{ marginBottom: "10px" }}>
+              <div style={{ fontWeight: "bold" }}>{r.nama}</div>
+              <div style={{ fontSize: "20px", fontWeight: 700, color: "#2E7D32", letterSpacing: "1px" }}>{r.nomor}</div>
+            </div>
+          ))}
+          <p style={{ marginTop: "15px", marginBottom: 0 }}>
+            <b>2.</b> Kirim foto bukti transfer ke WhatsApp admin <b>0852-8175-2123</b> dengan menyebutkan nomor pendaftaran <b>{success.nomor}</b> dan nama lengkap calon siswa.
+          </p>
+        </div>
+        <a
+          href={`https://wa.me/6285281752123?text=${waText}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="common_btn"
+        >
+          Kirim Bukti via WhatsApp
+        </a>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -653,21 +672,9 @@ const RegisterForm = () => {
                     </div>
                   ))}
                 </div>
-                <div className="tf__login_imput mb-3">
-                  <label>Upload Bukti Pembayaran</label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleBuktiChange}
-                    style={{ padding: "10px", border: "2px dashed #ccc", width: "100%", borderRadius: "8px", background: "#fafafa" }}
-                  />
-                </div>
-                {buktiPreview && (
-                  <div className="mb-3" style={{ textAlign: "center" }}>
-                    <p style={{ fontSize: "14px", color: "#555" }}>Preview:</p>
-                    <img src={buktiPreview} alt="Preview Bukti" style={{ maxWidth: "100%", maxHeight: "300px", borderRadius: "8px" }} />
-                  </div>
-                )}
+                <p style={{ fontSize: "14px", color: "#555" }}>
+                  Setelah mendaftar, kirim bukti transfer ke WhatsApp admin <b>0852-8175-2123</b> beserta nomor pendaftaran Anda.
+                </p>
               </div>
             )}
           </div>
