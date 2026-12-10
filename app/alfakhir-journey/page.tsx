@@ -5,6 +5,7 @@ import Layout from "@/component/layout/Layout";
 export const metadata: Metadata = {
   title: "Pengumuman Observasi Siswa & Orang Tua | SMP Islam Modern Al-Fakhir",
   description: "Developed by Feri",
+  alternates: { canonical: "/alfakhir-journey" },
 };
 
 const page = () => {

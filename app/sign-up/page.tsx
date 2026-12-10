@@ -7,6 +7,7 @@ import RegisterSection from "@/component/authentication/RegisterSection";
 export const metadata: Metadata = {
   title: "SMP Islam Modern Al-Fakhir | Pendaftaran Online",
   description: "Developed by Feri",
+  alternates: { canonical: "/sign-up" },
 };
 const page = () => {
   return (

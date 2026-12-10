@@ -6,6 +6,11 @@ import "react-toastify/dist/ReactToastify.css";
 import "@/public/css/style.css";
 import { ToastContainer } from "react-toastify";
 import { Providers } from "@/redux/provider";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://smpi.alfakhirschool.sch.id"),
+};
 
 export default function RootLayout({
   children,

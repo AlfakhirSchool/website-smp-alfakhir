@@ -26,6 +26,7 @@ import {
 export const metadata: Metadata = {
   title: "Tentang Kami | SMP Islam Modern Al-Fakhir",
   description: "Developed by Feri",
+  alternates: { canonical: "/about" },
 };
 const page = async () => {
   const serviceData: ServiceType[] = await getService();

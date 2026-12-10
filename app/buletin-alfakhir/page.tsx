@@ -5,6 +5,7 @@ import Layout from "@/component/layout/Layout";
 export const metadata: Metadata = {
   title: "Buletin Al-Fakhir | SMP Islam Modern Al-Fakhir",
   description: "Developed by Feri",
+  alternates: { canonical: "/buletin-alfakhir" },
 };
 
 const page = () => {

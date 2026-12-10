@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   title: "SMP Islam Modern Al-Fakhir | Home",
   description:
     "SMP Islam yang mengusung konsep modern, mengadopsi model kelas dan program internasional, namun tetap mengutamakan pendidikan karakter, moral, akhlak dan nilai-nilai keislaman.",
-  alternates: { canonical: "https://smpi.alfakhirschool.sch.id/" },
+  alternates: { canonical: "/" },
 };
 const page = async () => {
   const teamData: TeamType[] = await getTeam();

@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Hubungi Kami | SMP Islam Modern Al-Fakhir",
   description: "Kontak SMP Islam Modern Al-Fakhir",
+  alternates: { canonical: "/contact" },
 };
 const page = () => {
   return (

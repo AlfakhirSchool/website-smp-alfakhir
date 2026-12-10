@@ -9,6 +9,7 @@ import { getTeam } from "@/sanity/sanity.query";
 export const metadata: Metadata = {
   title: "AlFakhir Team",
   description: "Developed by Feri",
+  alternates: { canonical: "/team" },
 };
 const page = async () => {
   const teamData: TeamType[] = await getTeam();

@@ -7,10 +7,17 @@ import CourseDetailSection from "@/component/courses/CourseDetailSection";
 import { CourseType } from "@/types";
 import { getCourse } from "@/sanity/sanity.query";
 
-export const metadata: Metadata = {
-  title: "Fasilitas Kami | SMP Islam Modern Al-Fakhir",
-  description: "Developed by Feri",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  return {
+    title: "Fasilitas Kami | SMP Islam Modern Al-Fakhir",
+    description: "Developed by Feri",
+    alternates: { canonical: `/facility/${params.slug}` },
+  };
+}
 const page = async ({ params }: { params: { slug: string } }) => { 
   const course: CourseType[] = await getCourse();
   const courseDesc = course.find((item) => item.slug === params.slug); // Use 'slug' here

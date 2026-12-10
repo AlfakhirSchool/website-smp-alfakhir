@@ -9,6 +9,7 @@ import { getFaq } from "@/sanity/sanity.query";
 export const metadata: Metadata = {
   title: "AlFakhir FAQ",
   description: "Developed by Feri",
+  alternates: { canonical: "/faq" },
 };
 const page = async () => {
   const faqData: FaqType[] = await getFaq();

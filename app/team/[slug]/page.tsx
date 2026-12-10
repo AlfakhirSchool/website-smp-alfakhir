@@ -7,10 +7,17 @@ import TeamDetailSection from "@/component/team/TeamDetailSection";
 import { TeamType } from "@/types";
 import { getTeam } from "@/sanity/sanity.query";
 
-export const metadata: Metadata = {
-  title: "AlFakhir Team Details",
-  description: "Developed by Feri",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  return {
+    title: "AlFakhir Team Details",
+    description: "Developed by Feri",
+    alternates: { canonical: `/team/${params.slug}` },
+  };
+}
 const page = async ({ params }: { params: { slug: string } }) => {
   const teamData: TeamType[] = await getTeam();
   const teamDesc = teamData.find((item) => item.slug === params.slug);

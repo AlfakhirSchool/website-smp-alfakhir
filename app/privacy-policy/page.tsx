@@ -7,6 +7,7 @@ import TermSection from "@/component/terms/TermSection";
 export const metadata: Metadata = {
   title: "AlFakhir Privacy And Policy",
   description: "Developed by Feri",
+  alternates: { canonical: "/privacy-policy" },
 };
 const page = () => {
   return (

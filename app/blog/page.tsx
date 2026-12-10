@@ -9,6 +9,7 @@ import { getBlog } from "@/sanity/sanity.query";
 export const metadata: Metadata = {
   title: "Berita | SMP Islam Modern Al-Fakhir",
   description: "Developed by Feri",
+  alternates: { canonical: "/blog" },
 };
 const page = async () => {
   const blogData: BlogType[] = await getBlog();

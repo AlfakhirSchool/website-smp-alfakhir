@@ -7,6 +7,7 @@ import TermSection from "@/component/terms/TermSection";
 export const metadata: Metadata = {
   title: "AlFakhir Terms And Condition",
   description: "Developed by Feri",
+  alternates: { canonical: "/terms-condition" },
 };
 const page = () => {
   return (

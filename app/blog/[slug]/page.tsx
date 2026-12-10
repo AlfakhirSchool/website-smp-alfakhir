@@ -7,10 +7,17 @@ import type { Metadata } from "next";
 import { BlogType } from "@/types";
 import { getBlog } from "@/sanity/sanity.query";
 
-export const metadata: Metadata = {
-  title: "AlFakhir Blog Details",
-  description: "Developed by Feri",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  return {
+    title: "AlFakhir Blog Details",
+    description: "Developed by Feri",
+    alternates: { canonical: `/blog/${params.slug}` },
+  };
+}
 const page = async ({ params }: { params: { slug: string } }) => {
   const blogData: BlogType[] = await getBlog();
   const blogDesc = blogData.find((item) => item.slug === params.slug);

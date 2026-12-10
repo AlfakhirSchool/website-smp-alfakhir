@@ -8,6 +8,7 @@ import React from "react";
 export const metadata: Metadata = {
   title: "Events | SMP Islam Modern Al-Fakhir",
   description: "Developed by Feri",
+  alternates: { canonical: "/events" },
 };
 const page = async () => {
   const event: EventType[] = await getEvent();

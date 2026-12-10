@@ -8,6 +8,7 @@ import GalleryPages from "@/component/gallery/GalleryPages";
 export const metadata: Metadata = {
   title: "Gallery Pages | SMP Islam Modern Al-Fakhir",
   description: "Developed by Feri",
+  alternates: { canonical: "/gallery" },
 };
 
 const page = () => {
