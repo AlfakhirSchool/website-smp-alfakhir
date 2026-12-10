@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "SMP Islam Modern AlFakhir | Proof of Payment",
   description: "Developed by Feri",
   alternates: { canonical: "/proof-payment" },
+  robots: { index: false, follow: false },
 };
 const page = () => {
   return (
