@@ -3,6 +3,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import axios from "axios";
+import ProofUploadForm from "./ProofUploadForm";
 
 type FormData = {
   // Step 1
@@ -50,14 +51,14 @@ const RegisterForm = () => {
   });
   const [step, setStep] = React.useState(1);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [success, setSuccess] = React.useState<{ nomor: number; nama: string } | null>(null);
+  const [success, setSuccess] = React.useState<{ nomor: number; nama: string; tanggalLahir: string } | null>(null);
 
   const onSubmit = async (data: FormData) => {
     if (isSubmitting) return;
     setIsSubmitting(true);
     try {
       const res = await axios.post("/api/register", data);
-      setSuccess({ nomor: res.data.nomorPendaftaran, nama: data["nama-lengkap"] });
+      setSuccess({ nomor: res.data.nomorPendaftaran, nama: data["nama-lengkap"], tanggalLahir: data["tanggal-lahir"] });
       reset();
       setStep(1);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -138,9 +139,13 @@ const RegisterForm = () => {
             </div>
           ))}
           <p style={{ marginTop: "15px", marginBottom: 0 }}>
-            <b>2.</b> Kirim foto bukti transfer ke WhatsApp admin <b>0852-8175-2123</b> dengan menyebutkan nomor pendaftaran <b>{success.nomor}</b> dan nama lengkap calon siswa.
+            <b>2.</b> Unggah bukti transfer (foto atau PDF) pada form di bawah ini.
           </p>
         </div>
+        <ProofUploadForm nomor={String(success.nomor)} tanggalLahir={success.tanggalLahir} />
+        <p style={{ margin: "20px 0 10px", color: "#555" }}>
+          Tidak bisa mengunggah? Kirim bukti ke WhatsApp admin <b>0852-8175-2123</b> dengan menyebutkan nomor pendaftaran <b>{success.nomor}</b>.
+        </p>
         <a
           href={`https://wa.me/6285281752123?text=${waText}`}
           target="_blank"

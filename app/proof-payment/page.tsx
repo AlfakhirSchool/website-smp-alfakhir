@@ -10,11 +10,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/proof-payment" },
   robots: { index: false, follow: false },
 };
-const page = () => {
+const page = ({ searchParams }: { searchParams: { no?: string } }) => {
+  const nomor = /^\d{1,8}$/.test(searchParams.no ?? "") ? searchParams.no : "";
   return (
     <Layout>
       <BreadcrumbSection title="Proof Of Payment" header="Proof of payment" />
-      <ProofPaymentSection />
+      <ProofPaymentSection nomor={nomor} />
     </Layout>
   );
 };
