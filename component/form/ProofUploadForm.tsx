@@ -19,6 +19,7 @@ const ProofUploadForm = ({ nomor: nomorProp = "", tanggalLahir: tglProp = "" }: 
   const [file, setFile] = React.useState<File | null>(null);
   const [loading, setLoading] = React.useState(false);
   const [done, setDone] = React.useState(false);
+  const [error, setError] = React.useState("");
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0] ?? null;
@@ -38,6 +39,7 @@ const ProofUploadForm = ({ nomor: nomorProp = "", tanggalLahir: tglProp = "" }: 
       toast.error("Pilih file bukti pembayaran terlebih dahulu.", { position: "top-right" });
       return;
     }
+    setError("");
     setLoading(true);
     const body = new FormData();
     body.append("file", file);
@@ -48,8 +50,15 @@ const ProofUploadForm = ({ nomor: nomorProp = "", tanggalLahir: tglProp = "" }: 
       setDone(true);
       toast.success("Bukti pembayaran berhasil diunggah.", { position: "top-right" });
     } catch (error: unknown) {
-      const message = axios.isAxiosError(error) ? error.response?.data?.message : undefined;
-      toast.error(message || "Gagal mengunggah bukti pembayaran.", { position: "top-right" });
+      const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+      const serverMessage = axios.isAxiosError(error) ? error.response?.data?.message : undefined;
+      // Gagal di sisi server/jaringan: arahkan ke tombol WhatsApp. Kesalahan input (4xx) tampilkan pesan spesifiknya.
+      const clientError = status !== undefined && status < 500;
+      setError(
+        clientError && serverMessage
+          ? serverMessage
+          : "Bukti belum berhasil diunggah. Pendaftaran Anda sudah tersimpan. Silakan kirim bukti transfer melalui tombol WhatsApp di bawah ini."
+      );
     } finally {
       setLoading(false);
     }
@@ -102,6 +111,11 @@ const ProofUploadForm = ({ nomor: nomorProp = "", tanggalLahir: tglProp = "" }: 
           style={{ ...inputStyle, border: "2px dashed #ccc", background: "#fafafa" }}
         />
       </div>
+      {error && (
+        <div role="alert" style={{ background: "#fef2f2", border: "1px solid #fecaca", color: "#991b1b", borderRadius: "8px", padding: "12px 15px", marginBottom: "15px" }}>
+          {error}
+        </div>
+      )}
       <button
         type="submit"
         className="common_btn"
